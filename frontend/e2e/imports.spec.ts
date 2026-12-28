@@ -46,7 +46,7 @@ test('authenticated user can preview, import and safely re-import a CSV statemen
   await expect(page.getByRole('article').getByText('playwright-statement.csv')).toBeVisible();
 
   await page.getByRole('link', { name: 'Movimientos' }).click();
-  await expect(page.getByRole('heading', { name: 'Movimientos' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Movimientos', exact: true })).toBeVisible();
   const importedRow = page.getByRole('row').filter({ hasText: merchant });
   await expect(importedRow).toContainText('€42.51');
   await expect(importedRow).toContainText('Other');
@@ -69,6 +69,6 @@ test('authenticated user can preview, import and safely re-import a CSV statemen
   await expect(page.getByRole('status')).toContainText('No se han importado movimientos nuevos. 2 duplicados ya estaban registrados.');
 
   await page.getByRole('link', { name: 'Movimientos' }).click();
-  await expect(page.getByRole('heading', { name: 'Movimientos' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Movimientos', exact: true })).toBeVisible();
   await expect(page.getByRole('row').filter({ hasText: merchant })).toHaveCount(1);
 });

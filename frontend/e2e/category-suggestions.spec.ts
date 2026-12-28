@@ -18,7 +18,7 @@ test('user can correct an AI suggestion and reuse that merchant preference', asy
   await page.getByLabel('Nombre de categoría').fill(customCategory);
   await page.getByLabel('Tipo de categoría').selectOption('expense');
   await page.getByRole('button', { name: 'Crear categoría' }).click();
-  await expect(page.getByRole('status')).toContainText('Categoría creada.');
+  await expect(page.getByRole('status').filter({ hasText: 'Categoría creada.' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Movimientos' }).click();
   const transactionForm = page.getByRole('form', { name: 'Formulario para añadir movimiento' });
@@ -36,7 +36,7 @@ test('user can correct an AI suggestion and reuse that merchant preference', asy
   await categorySelect.selectOption({ label: customCategory });
   await transactionForm.getByLabel('Importe').fill('25.00');
   await transactionForm.getByRole('button', { name: 'Añadir movimiento' }).click();
-  await expect(page.getByRole('status')).toContainText('Movimiento guardado.');
+  await expect(page.getByRole('status').filter({ hasText: 'Movimiento guardado.' })).toBeVisible();
   await expect(transactionForm.getByLabel('Comercio')).toHaveValue('');
   await expect(transactionForm.getByRole('button', { name: 'Añadir movimiento' })).toBeEnabled();
 
