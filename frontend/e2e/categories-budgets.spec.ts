@@ -15,20 +15,20 @@ test('authenticated user can create a custom category and monthly category budge
   await expect(page.getByRole('heading', { name: 'Tu visión financiera' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Categorías' }).click();
-  await expect(page.getByRole('heading', { name: 'Categorías' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Categorías', exact: true })).toBeVisible();
   await page.getByLabel('Nombre de categoría').fill(category);
   await page.getByLabel('Tipo de categoría').selectOption('expense');
   await page.getByRole('button', { name: 'Crear categoría' }).click();
-  await expect(page.getByRole('status')).toContainText('Categoría creada.');
+  await expect(page.getByRole('status').filter({ hasText: 'Categoría creada.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: category })).toBeVisible();
 
   await page.getByRole('link', { name: 'Presupuestos' }).click();
-  await expect(page.getByRole('heading', { name: 'Presupuestos' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Presupuestos', exact: true })).toBeVisible();
   await page.getByLabel('Mes del presupuesto').fill('2026-08');
   await page.getByLabel('Ámbito del presupuesto').selectOption({ label: category });
   await page.getByLabel('Límite del presupuesto').fill('400');
   await page.getByRole('button', { name: 'Crear presupuesto' }).click();
-  await expect(page.getByRole('status')).toContainText('Presupuesto creado.');
+  await expect(page.getByRole('status').filter({ hasText: 'Presupuesto creado.' })).toBeVisible();
 
   const budgetCard = page.getByRole('article').filter({ hasText: category });
   await expect(budgetCard).toBeVisible();
