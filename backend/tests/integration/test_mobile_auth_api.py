@@ -185,6 +185,9 @@ def test_web_and_mobile_jwt_audiences_are_not_interchangeable(client: TestClient
     web_as_bearer = client.get("/api/v1/auth/me", headers=bearer(web_token))
     assert web_as_bearer.status_code == 401
 
+    # HTTPX otherwise keeps the valid domain-scoped web cookie alongside the
+    # domainless test cookie. Send only the mobile token to exercise the audience check.
+    client.cookies.clear()
     client.cookies.set("smart_expense_session", str(mobile["accessToken"]))
     mobile_as_web_cookie = client.get("/api/v1/auth/me")
     assert mobile_as_web_cookie.status_code == 401
