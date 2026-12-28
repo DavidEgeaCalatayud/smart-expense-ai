@@ -12,6 +12,7 @@ export function Button({
   onPress,
   style,
   accessibilityLabel,
+  testID,
 }: {
   label: string;
   variant?: 'primary' | 'secondary' | 'danger';
@@ -21,10 +22,12 @@ export function Button({
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
+  testID?: string;
 }) {
   const blocked = disabled || loading;
   return (
     <ActionPressable
+      testID={testID}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: blocked, busy: loading }}

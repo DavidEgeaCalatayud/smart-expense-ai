@@ -11,7 +11,7 @@ appId: com.davidegea.smartexpenseai
     timeout: 15000
 - assertVisible: "Background Worker Coffee"
 - scrollUntilVisible:
-    element: "Synced"
+    element: "Sincronizado"
     direction: DOWN
     timeout: 15000
-- assertVisible: "Synced"
+- assertVisible: "Sincronizado"

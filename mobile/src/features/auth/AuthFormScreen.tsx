@@ -128,6 +128,7 @@ export function AuthFormScreen({ mode }: AuthFormScreenProps) {
             {error ? <Text style={styles.error}>{error}</Text> : null}
 
             <Button
+              testID="auth-submit"
               accessibilityLabel={isRegister ? 'Crear cuenta' : 'Iniciar sesión'}
               haptic="success"
               disabled={disabled}

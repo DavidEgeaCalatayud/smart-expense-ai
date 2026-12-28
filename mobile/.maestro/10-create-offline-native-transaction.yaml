@@ -5,7 +5,7 @@ appId: com.davidegea.smartexpenseai
 - extendedWaitUntil:
     visible: "Tus movimientos"
     timeout: 15000
-- tapOn: "\\+ Add"
+- tapOn: "\\+ Añadir"
 - tapOn: "Merchant"
 - inputText: "Native Bridge Coffee"
 - hideKeyboard
@@ -13,10 +13,10 @@ appId: com.davidegea.smartexpenseai
 - inputText: "34.56"
 - hideKeyboard
 - scrollUntilVisible:
-    element: "Save transaction"
+    element: "Guardar movimiento"
     direction: DOWN
     timeout: 10000
-- tapOn: "Save transaction"
+- tapOn: "Guardar movimiento"
 - extendedWaitUntil:
     visible: "Native Bridge Coffee"
     timeout: 10000
@@ -26,7 +26,7 @@ appId: com.davidegea.smartexpenseai
     timeout: 10000
 - assertVisible: "Native Bridge Coffee"
 - scrollUntilVisible:
-    element: "Pending sync"
+    element: "Pendiente"
     direction: DOWN
     timeout: 10000
-- assertVisible: "Pending sync"
+- assertVisible: "Pendiente"

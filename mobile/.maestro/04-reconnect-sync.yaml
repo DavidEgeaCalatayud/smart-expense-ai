@@ -11,7 +11,7 @@ appId: com.davidegea.smartexpenseai
     direction: DOWN
     timeout: 30000
 - scrollUntilVisible:
-    element: "Synced"
+    element: "Sincronizado"
     direction: DOWN
     timeout: 30000
 # Freeze the V1 replica before the host advances the server to V2. Keep the already-loaded React

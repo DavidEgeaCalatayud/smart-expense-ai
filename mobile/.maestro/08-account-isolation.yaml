@@ -17,15 +17,17 @@ appId: com.davidegea.smartexpenseai
 - extendedWaitUntil:
     visible: "Bienvenido de nuevo"
     timeout: 15000
-- tapOn: "Create one"
-- tapOn: "Display name"
+- hideKeyboard
+- tapOn: "Crear una"
+- tapOn: "Nombre"
 - inputText: "Mobile E2E Second"
-- tapOn: "Email"
+- tapOn: "Correo electrónico"
 - inputText: ${E2E_EMAIL_B}
-- tapOn: "Password"
+- tapOn: "Contraseña"
 - inputText: ${E2E_PASSWORD}
 - hideKeyboard
-- tapOn: "Submit create account"
+- tapOn:
+    id: "auth-submit"
 - extendedWaitUntil:
     visible: "Mi dinero"
     timeout: 20000
@@ -34,11 +36,11 @@ appId: com.davidegea.smartexpenseai
     id: "tab-activity"
 - assertVisible: "Tus movimientos"
 - extendedWaitUntil:
-    visible: "All changes synchronized"
+    visible: "Sincronizado[.] Pulsa para actualizar[.]"
     timeout: 15000
-- assertNotVisible: "Conflicts need a decision"
+- assertNotVisible: "Conflictos pendientes"
 - scrollUntilVisible:
-    element: "No transactions yet.*"
+    element: "Todavía no tienes movimientos[.].*"
     direction: DOWN
     timeout: 15000
-- assertVisible: "No transactions yet.*"
+- assertVisible: "Todavía no tienes movimientos[.].*"

@@ -11,7 +11,7 @@ appId: com.davidegea.smartexpenseai
     timeout: 15000
 - assertVisible: "Offline Coffee"
 - scrollUntilVisible:
-    element: "Pending sync"
+    element: "Pendiente"
     direction: DOWN
     timeout: 10000
-- assertVisible: "Pending sync"
+- assertVisible: "Pendiente"
