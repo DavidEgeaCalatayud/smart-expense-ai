@@ -16,6 +16,8 @@ import {
   purposeForAccountType,
   suggestedAccountNameForInstitution,
 } from '../features/money/accountDraft';
+import { PersonalBanks } from '../features/money/PersonalBanks';
+import { useAuth } from '../auth/useAuth';
 import { BankInstitutionPicker, BankLogo } from '../features/money/bankCatalog';
 import {
   archiveFinancialAccount,
@@ -376,6 +378,7 @@ function AccountForm({
 }
 
 export function MoneyPage() {
+  const { user } = useAuth();
   const [accounts, setAccounts] = useState<FinancialAccount[]>([]);
   const [summary, setSummary] = useState<NetWorthSummary | null>(null);
   const [history, setHistory] = useState<NetWorthHistory | null>(null);
@@ -487,7 +490,7 @@ export function MoneyPage() {
       <PageHeader
         eyebrow="Patrimonio"
         title="Mi dinero"
-        description="Una vista manual y privada de cuánto dinero tienes, dónde está y para qué lo estás reservando."
+        description="Consulta cuánto dinero tienes, dónde está y para qué lo estás reservando."
         action={(
           <button type="button" onClick={() => setShowCreate(true)} className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-soft">
             <Plus size={17} />
@@ -552,6 +555,8 @@ export function MoneyPage() {
             </div>
           </section>
 
+          {user && <PersonalBanks key={user.id} />}
+
           <section className="mb-8">
             <div className="mb-4 flex items-end justify-between gap-4">
               <div>
@@ -564,7 +569,7 @@ export function MoneyPage() {
               <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center">
                 <WalletCards className="mx-auto text-slate-400" />
                 <h3 className="mt-4 font-bold text-slate-950">Todavía no has añadido cuentas</h3>
-                <p className="mt-2 text-sm text-slate-500">Añade bancos, brokers, wallets o efectivo. No se conecta con ninguna entidad: tú controlas los saldos manualmente.</p>
+                <p className="mt-2 text-sm text-slate-500">Añade cuentas manuales, brokers, wallets o efectivo para calcular tu patrimonio.</p>
                 <button
                   type="button"
                   onClick={() => setShowCreate(true)}

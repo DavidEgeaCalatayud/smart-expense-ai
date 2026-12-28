@@ -5,3 +5,9 @@ __pycache__
 .env
 .env.*
 tests
+
+# Private signing material
+*.pem
+*.key
+**/*.pem
+**/*.key

@@ -1,0 +1,16 @@
+# Optional sandbox overlay for a local desktop browser.
+services:
+  backend:
+    environment:
+      ENABLE_BANKING_MODE: sandbox
+      ENABLE_BANKING_OWNER_ID: ${ENABLE_BANKING_OWNER_ID:?Set the local owner UUID}
+      ENABLE_BANKING_APPLICATION_ID: ${ENABLE_BANKING_APPLICATION_ID:?Set the sandbox application UUID}
+      ENABLE_BANKING_PRIVATE_KEY_PATH: /run/secrets/enable-banking.pem
+      ENABLE_BANKING_ENCRYPTION_KEY: ${ENABLE_BANKING_ENCRYPTION_KEY:?Set an independent Fernet key}
+      ENABLE_BANKING_REDIRECT_URL: http://localhost:5173/api/v2/banking/callback
+    secrets:
+      - source: banking_sandbox_key
+        target: enable-banking.pem
+secrets:
+  banking_sandbox_key:
+    file: ${ENABLE_BANKING_PRIVATE_KEY_PATH:?Set the path to your sandbox PEM outside this repository}

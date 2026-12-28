@@ -24,6 +24,8 @@ import { useForegroundSync } from '../../sync/useForegroundSync';
 import { MobileBankLogo, MobileBankPicker } from './bankCatalog';
 import { suggestedMobileAccountNameForInstitution } from './bankCatalogData';
 import { useFinancialAccounts } from './useFinancialAccounts';
+import { PersonalBanks } from './PersonalBanks';
+import { useAuth } from '../../auth/AuthProvider';
 import { useSnackbar } from '../../ui/Snackbar';
 import { CardSkeleton } from '../../ui/Skeleton';
 import { ActionPressable } from '../../ui/ActionPressable';
@@ -136,6 +138,7 @@ function purposeForType(
 }
 
 export function MoneyScreen() {
+  const { user } = useAuth();
   const {
     accounts,
     summary,
@@ -330,6 +333,8 @@ export function MoneyScreen() {
           <View style={styles.purposeCard}><Text style={styles.purposeLabel}>Emergencia</Text><Text style={styles.purposeValue}>{formatEuro(summary.emergencyFund)}</Text></View>
           <View style={styles.purposeCard}><Text style={styles.purposeLabel}>Oportunidades</Text><Text style={styles.purposeValue}>{formatEuro(summary.opportunities)}</Text></View>
         </View>
+
+        {user && <PersonalBanks key={user.id} />}
 
         {accountConflicts.length > 0 ? (
           <View style={styles.sectionCard}>

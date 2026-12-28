@@ -17,6 +17,7 @@ from app.routers.analytics import router as analytics_router
 from app.routers.analytics_v2 import router as analytics_v2_router
 from app.routers.auth import router as auth_router
 from app.routers.password_reset import router as password_reset_router
+from app.routers.banking import router as banking_router
 from app.routers.budgets import router as budgets_router
 from app.routers.categories import router as categories_router
 from app.routers.category_suggestions import router as category_suggestions_router
@@ -91,6 +92,7 @@ app.include_router(historical_analysis_router, prefix=API_V2_PREFIX)
 app.include_router(imports_router, prefix=API_V2_PREFIX)
 app.include_router(budgets_router, prefix=API_V2_PREFIX)
 app.include_router(financial_accounts_router, prefix=API_V2_PREFIX)
+app.include_router(banking_router, prefix=API_V2_PREFIX)
 app.include_router(category_suggestions_router, prefix=API_V2_PREFIX)
 app.include_router(upcoming_payments_router, prefix=API_V2_PREFIX)
 app.include_router(spending_forecast_router, prefix=API_V2_PREFIX)

@@ -63,3 +63,9 @@ pnpm-debug.log*
 *.jks
 *.p12
 credentials.json
+
+# Private signing material
+*.pem
+*.key
+**/*.pem
+**/*.key

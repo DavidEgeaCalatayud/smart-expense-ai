@@ -4,3 +4,9 @@ playwright-report
 test-results
 .env
 .env.*
+
+# Private signing material
+*.pem
+*.key
+**/*.pem
+**/*.key

@@ -2,6 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field
 
+from app.banking_schemas import ConnectionView
 from app.schemas import PrivacyExportResponse
 
 
@@ -86,6 +87,7 @@ class PrivacyExportResponseWithImports(PrivacyExportResponse):
     customCategories: list[PrivacyExportCustomCategory] = Field(default_factory=list)
     budgets: list[PrivacyExportBudget] = Field(default_factory=list)
     categorySuggestions: list[PrivacyExportCategorySuggestion] = Field(default_factory=list)
+    bankConnections: list[ConnectionView] = Field(default_factory=list)
     financialAccounts: list[PrivacyExportFinancialAccount] = Field(default_factory=list)
     financialAccountBalanceSnapshots: list[PrivacyExportFinancialAccountBalanceSnapshot] = Field(
         default_factory=list
