@@ -17,6 +17,7 @@ import { uiTokens } from '../../ui/tokens';
 
 import { useAuth } from '../../auth/AuthProvider';
 import { E2eLegacyMigrationDiagnostic } from './E2eLegacyMigrationDiagnostic';
+import { ServerIdentity } from './PersonalServerGate';
 
 interface AuthFormScreenProps {
   mode: 'login' | 'register';
@@ -61,6 +62,7 @@ export function AuthFormScreen({ mode }: AuthFormScreenProps) {
             </Text>
           </View>
 
+          <ServerIdentity disabled={isSubmitting} />
           {!isRegister ? <E2eLegacyMigrationDiagnostic /> : null}
 
           <View style={styles.form}>

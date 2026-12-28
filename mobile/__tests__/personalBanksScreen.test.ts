@@ -64,6 +64,23 @@ it('does not expose bank actions to an unconfigured user', async () => {
   expect(api.banks).not.toHaveBeenCalled();
 });
 
+it('keeps demo balances, bank selection and revocation entirely local', async () => {
+  await act(async () => { screen = create(createElement(PersonalBanks, { demo: true })); });
+  expect(JSON.stringify(screen.toJSON())).toContain('DEMO LOCAL');
+  await press('Consultar saldo');
+  expect(JSON.stringify(screen.toJSON())).toContain(money('1250.40'));
+  await press('Desconectar banco');
+  await confirm('Desconectar');
+  expect(JSON.stringify(screen.toJSON())).not.toContain('•••• 4821');
+  await press('Conectar banco');
+  await press('Caja del Mar');
+  await confirm('Continuar');
+  await press('Consultar saldo');
+  expect(JSON.stringify(screen.toJSON())).toContain(money('824.75'));
+  expect(Linking.openURL).not.toHaveBeenCalled();
+  for (const method of Object.values(api)) expect(method).not.toHaveBeenCalled();
+});
+
 it('reloads after browser consent and requires explicit actions for balances and revocation', async () => {
   const url = 'https://auth.enablebanking.com/ais/start?sessionid=fake';
   api.status.mockResolvedValueOnce({ mode: 'sandbox', connections: [] })

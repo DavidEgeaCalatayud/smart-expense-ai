@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { MobileApiHttpError } from '../../api/client';
+import { personalSetupEnabled } from '../../api/personalServer';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Alert, AppState, Linking, Pressable, StyleSheet, Text, TextInput, View } from '../../ui/primitives';
 import { uiTokens } from '../../ui/tokens';
 import { money } from '../home/financialFormat';
+import { createBankingDemo } from './bankingDemo';
 import { personalBanking, type BankConnection, type BankingView } from './personalBanking';
 
-export function PersonalBanks() {
+export function PersonalBanks({ demo = false }: { demo?: boolean }) {
+  const [api] = useState(() => demo ? createBankingDemo() : personalBanking);
   const [view, setView] = useState<BankingView | null>(null);
   const [banks, setBanks] = useState<string[] | null>(null);
   const [country, setCountry] = useState('ES');
@@ -29,7 +32,7 @@ export function PersonalBanks() {
     } catch (e) {
       if (e instanceof MobileApiHttpError && [401, 403].includes(e.status)) setView(null);
       if (e instanceof MobileApiHttpError && e.code === 'bank_expired') {
-        setView(await personalBanking.status().catch(() => null));
+        setView(await api.status().catch(() => null));
       }
       setError(e instanceof MobileApiHttpError && e.code?.startsWith('bank_')
         ? e.message : 'No se pudo consultar la conexión. Comprueba tu acceso a internet.');
@@ -37,12 +40,12 @@ export function PersonalBanks() {
       running.current = false;
       setBusy('');
     }
-  }, []);
+  }, [api]);
 
   const reload = useCallback(() => run('status', async () => {
-    const data = await personalBanking.status();
+    const data = await api.status();
     if (mounted.current) setView(data);
-  }), [run]);
+  }), [api, run]);
 
   useEffect(() => {
     mounted.current = true;
@@ -56,36 +59,53 @@ export function PersonalBanks() {
     return () => { mounted.current = false; subscription.remove(); };
   }, [reload]);
 
-  if (!view || view.mode === 'disabled') return null;
+  if (!view || view.mode === 'disabled') {
+    if (!personalSetupEnabled || (!view && !error)) return null;
+    return (
+      <Card style={styles.card}>
+        <Text style={styles.title}>Mis bancos</Text>
+        <Text style={styles.muted}>{view?.mode === 'disabled'
+          ? 'Enable Banking está desactivado para esta cuenta. Actívalo en tu servidor privado para consultar saldos.'
+          : 'La conexión bancaria no está disponible. Comprueba la red y la versión de tu servidor.'}</Text>
+        <Button label="Recargar bancos" variant="secondary" loading={!!busy} onPress={() => void reload()} />
+      </Card>
+    );
+  }
   const blocked = !!busy;
   const results = banks?.filter((name) => name.toLowerCase().includes(query.toLowerCase().trim())) ?? [];
   const loadBanks = (code: string) => run('banks', async () => {
-    const list = await personalBanking.banks(code);
+    const list = await api.banks(code);
     setBanks(list);
     setCountry(code);
     setQuery('');
   });
   const authorize = (name: string) => Alert.alert(
     name,
-    'Se abrirá Enable Banking en tu navegador. Autoriza la consulta de saldos y vuelve a Mi dinero.',
+    demo ? 'Se añadirá una cuenta ficticia a la demo. No se realizará ninguna conexión bancaria.'
+      : 'Se abrirá Enable Banking en tu navegador. Autoriza la consulta de saldos y vuelve a Mi dinero.',
     [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Continuar', onPress: () => void run('authorize', async () => {
-        const url = await personalBanking.authorize(country, name);
+        const url = await api.authorize(country, name);
         if (!mounted.current) return;
-        waiting.current = true;
-        await Linking.openURL(url);
+        if (typeof url === 'string') {
+          waiting.current = true;
+          await Linking.openURL(url);
+        } else {
+          setView(await api.status());
+        }
         setBanks(null);
       }) },
     ],
   );
   const disconnect = (row: BankConnection) => Alert.alert(
     `Desconectar ${row.bank}`,
-    'Se cerrará la sesión bancaria y se borrarán los saldos consultados. Tus cuentas manuales se conservarán.',
+    demo ? 'Se quitará esta cuenta de la demo.'
+      : 'Se cerrará la sesión bancaria y se borrarán los saldos consultados. Tus cuentas manuales se conservarán.',
     [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Desconectar', style: 'destructive', onPress: () => void run(row.id, async () => {
-        await personalBanking.disconnect(row.id);
+        await api.disconnect(row.id);
         setView({ ...view, connections: view.connections.filter((item) => item.id !== row.id) });
       }) },
     ],
@@ -93,10 +113,12 @@ export function PersonalBanks() {
 
   return (
     <Card style={styles.card}>
-      <Text style={styles.eyebrow}>ENABLE BANKING · {view.mode === 'sandbox' ? 'PRUEBAS' : 'SOLO LECTURA'}</Text>
+      <Text style={styles.eyebrow}>ENABLE BANKING · {demo ? 'DEMO LOCAL' : view.mode === 'sandbox' ? 'PRUEBAS' : 'SOLO LECTURA'}</Text>
       <Text style={styles.title} accessibilityRole="header">Mis bancos</Text>
-      <Text style={styles.muted}>Consulta tus saldos en euros. Se muestran aparte del patrimonio manual para evitar duplicados.</Text>
-      {view.mode === 'sandbox' && <Text style={styles.warning}>Entorno de pruebas. Usa solo datos ficticios.</Text>}
+      <Text style={styles.muted}>{demo
+        ? 'Prueba a consultar un saldo o a añadir otro banco. Los datos son ficticios y se borran al salir de la demo.'
+        : 'Consulta tus saldos en euros. Se muestran aparte del patrimonio manual para evitar duplicados.'}</Text>
+      {!demo && view.mode === 'sandbox' && <Text style={styles.warning}>Entorno de pruebas. Usa solo datos ficticios.</Text>}
       {view.connections.map((row) => (
         <View key={row.id} style={styles.bank}>
           <Text style={styles.heading}>{row.bank} · {row.country}</Text>
@@ -118,7 +140,7 @@ export function PersonalBanks() {
                 variant="secondary" label={balance ? 'Actualizar saldo' : 'Consultar saldo'}
                 disabled={blocked} loading={busy === id}
                 onPress={() => void run(id, async () => {
-                  const refreshed = await personalBanking.refresh(row.id, id);
+                  const refreshed = await api.refresh(row.id, id);
                   setView({ ...view, connections: view.connections.map((item) => item.id === row.id ? refreshed : item) });
                 })}
               />}

@@ -65,10 +65,11 @@ appId: com.davidegea.smartexpenseai
 - inputText: "Bankinter Principal"
 - hideKeyboard
 - scrollUntilVisible:
-    element: "Incluir en patrimonio"
+    element:
+      id: "money-include-net-worth-switch"
     direction: DOWN
-    timeout: 10000
-    visibilityPercentage: 50
+    timeout: 20000
+    centerElement: true
 # Use the explicit React Native testID rather than viewport coordinates or the generic checked
 # attribute: several unrelated Android nodes expose checked=false.
 - tapOn:
@@ -102,11 +103,14 @@ appId: com.davidegea.smartexpenseai
 - extendedWaitUntil:
     visible: "Editar cuenta"
     timeout: 10000
+- waitForAnimationToEnd
+- hideKeyboard
 - scrollUntilVisible:
-    element: "Incluir en patrimonio"
+    element:
+      id: "money-include-net-worth-switch"
     direction: DOWN
-    timeout: 10000
-    visibilityPercentage: 50
+    timeout: 20000
+    centerElement: true
 - tapOn:
     id: "money-include-net-worth-switch"
 - scrollUntilVisible:

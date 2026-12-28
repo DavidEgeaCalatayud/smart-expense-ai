@@ -2,6 +2,22 @@
 
 En **Mi dinero → Mis bancos** puedes consultar el saldo en euros de cada cuenta autorizada. Elige un banco del catálogo de Enable Banking y completa la autorización en el navegador. Smart Expense AI no pide la contraseña del banco. Esta función está desactivada de fábrica y se limita a un usuario de la instalación.
 
+## Instalar y probar Smart Expense AI Personal en Android
+
+La edición **Personal** se instala por separado con el identificador `com.davidegea.smartexpenseai.personal`. El dispositivo conserva la edición normal y sus datos. La primera pantalla ofrece tres opciones.
+
+| Opción | Uso |
+| --- | --- |
+| **Probar Mis bancos** | Funciona sin internet ni registro. Pulsa **Consultar saldo** y después **Conectar banco** para añadir otra entidad ficticia. Al salir se descartan los cambios. |
+| **Usar mi servidor** | Introduce solo el origen HTTPS de tu instalación, por ejemplo `https://finanzas.ejemplo.es`. Comprueba el dominio antes de continuar. La app verifica que la ruta bancaria exige autenticación y después permite iniciar sesión en Smart Expense AI. |
+| **Abrir servidor de pruebas** | Abre la instalación pública de pruebas del proyecto. Usa datos ficticios y una contraseña exclusiva. Esta instalación puede carecer de la integración bancaria. |
+
+Para cambiar de instalación, cierra la sesión desde la cuenta y pulsa **Cambiar servidor** en el acceso. La dirección se guarda en el almacenamiento seguro del dispositivo. Si hay una sesión o un borrado local pendiente, la app bloquea el cambio. El acceso personal nunca se redirige automáticamente al servidor de pruebas.
+
+En un servidor con la integración activada para tu usuario, ve a **Mi dinero → Mis bancos → Conectar banco**. Sigue la autorización de Enable Banking en el navegador y regresa a la app. Las contraseñas del banco se introducen únicamente en el flujo oficial de tu entidad.
+
+Para compilar esta variante desde el proyecto móvil, utiliza `APP_ENV=preview`, `EXPO_PUBLIC_PERSONAL_SETUP=1` y `EXPO_PUBLIC_API_BASE_URL=https://smart-expense-free.onrender.com` durante la generación nativa y la compilación. Deja sin definir `ANDROID_STANDALONE_PREVIEW` y `EXPO_PUBLIC_E2E_MODE`. Usa una clave propia de firma Android para conservar la posibilidad de actualizar la instalación.
+
 ## Probar en local con datos ficticios
 
 1. Arranca la aplicación con `docker compose up -d --build` y entra en [Smart Expense AI](http://localhost:5173). Con la sesión iniciada, abre [tu perfil en la API](http://localhost:5173/api/v1/auth/me) en el mismo navegador. El campo `id` es el UUID del titular.
@@ -25,7 +41,7 @@ Si arrancas FastAPI y Vite por separado, configura también `APP_DEBUG=false`, `
 - Usa un servidor propio con HTTPS, PostgreSQL, copias protegidas y control de acceso. Evita usar una demo pública o una base de datos de pruebas para tus cuentas. Comprueba que el proxy, el alojamiento y la monitorización omiten los parámetros de consulta del retorno y los cuerpos de las solicitudes. El código de autorización y el estado son sensibles.
 - Registra una **nueva** aplicación de producción de tipo AIS. En el panel elige **Activate by linking accounts** y vincula tus cuentas personales. En modo restringido solo se pueden consultar las cuentas vinculadas. Para la aplicación hace falta autorizar el acceso de nuevo. Consulta las [instrucciones de activación](https://enablebanking.com/docs/api/linked-accounts/) y las [condiciones de uso](https://enablebanking.com/terms/).
 - Configura exclusivamente en el servidor las cuatro variables anteriores con valores para producción y establece `ENABLE_BANKING_MODE=production`. Registra y configura en `ENABLE_BANKING_REDIRECT_URL` la dirección HTTPS de la API terminada en `/api/v2/banking/callback`. Usa `APP_ENV=production`, `AUTH_COOKIE_SECURE=true`, `APP_DEBUG=false`, el origen web HTTPS sin barra final en `FRONTEND_ORIGIN` y los dominios de la instalación en `ALLOWED_HOSTS`.
-- El móvil requiere una compilación con `EXPO_PUBLIC_API_BASE_URL` apuntando a esa API por HTTPS. El navegador del teléfono debe poder abrir la URL de retorno. Vuelve a la app al terminar. Si la lista no se ha actualizado, pulsa **Recargar bancos**. El PEM y la clave de cifrado nunca deben ir a variables públicas de Expo o Vite, al repositorio ni al chat.
+- En Android Personal selecciona **Usar mi servidor**. Para una edición con servidor fijo, configura `EXPO_PUBLIC_API_BASE_URL` con el origen HTTPS de tu API al compilar. El navegador del teléfono debe poder abrir la URL de retorno. Vuelve a la app al terminar. Si la lista no se ha actualizado, pulsa **Recargar bancos**. El PEM y la clave de cifrado nunca deben ir a variables públicas de Expo o Vite, al repositorio ni al chat.
 - Selecciona de una vez las cuentas que quieras consultar en cada entidad. Hay una conexión por banco, país, aplicación y titular. Para cambiar las cuentas o renovar un permiso caducado, desconecta y vuelve a vincular la entidad. La lista se obtiene del proveedor y puede diferir entre pruebas y producción.
 
 ## Datos y límites de esta versión
