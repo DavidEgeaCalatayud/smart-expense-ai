@@ -18,7 +18,7 @@ En **Mi dinero → Mis bancos** puedes consultar el saldo en euros de cada cuent
 | `ENABLE_BANKING_PRIVATE_KEY_PATH` | Ruta absoluta al PEM de esa aplicación. En Compose se monta como secreto de solo lectura |
 | `ENABLE_BANKING_ENCRYPTION_KEY` | Clave Fernet exclusiva de esta instalación, distinta de la usada para firmar las sesiones de la app |
 
-Si arrancas FastAPI y Vite por separado, configura también `ENABLE_BANKING_MODE=sandbox` y `ENABLE_BANKING_REDIRECT_URL=http://localhost:8000/api/v2/banking/callback`. Registra esa URL exacta en el panel, usa `FRONTEND_ORIGIN=http://localhost:5173`, ejecuta `alembic upgrade head` en el backend e inicia Uvicorn con `--no-access-log`. El overlay está pensado para un navegador en el ordenador. Desde un teléfono, localhost apunta al propio móvil.
+Si arrancas FastAPI y Vite por separado, configura también `APP_DEBUG=false`, `ENABLE_BANKING_MODE=sandbox` y `ENABLE_BANKING_REDIRECT_URL=http://localhost:8000/api/v2/banking/callback`. Registra esa URL exacta en el panel, usa `FRONTEND_ORIGIN=http://localhost:5173`, ejecuta `alembic upgrade head` en el backend e inicia Uvicorn con `--no-access-log`. El overlay está pensado para un navegador en el ordenador. Desde un teléfono, localhost apunta al propio móvil.
 
 ## Usar tus cuentas reales en una instalación privada
 
