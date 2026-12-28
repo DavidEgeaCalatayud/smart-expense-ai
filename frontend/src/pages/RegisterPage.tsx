@@ -63,10 +63,12 @@ export function RegisterPage() {
               className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 font-normal outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-50" />
           </label>
 
-          <label className="block text-sm font-semibold text-slate-700">
-            Contraseña
+          <div className="text-sm font-semibold text-slate-700">
+            <label htmlFor="register-password">Contraseña</label>
             <div className="relative mt-2">
               <input
+                id="register-password"
+                aria-describedby="register-password-hint"
                 type={showPassword ? 'text' : 'password'}
                 required
                 minLength={12}
@@ -82,10 +84,10 @@ export function RegisterPage() {
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
-            <span className={`mt-2 block text-xs font-medium ${passwordLongEnough ? 'text-emerald-700' : 'text-slate-400'}`}>
+            <span id="register-password-hint" className={`mt-2 block text-xs font-medium ${passwordLongEnough ? 'text-emerald-700' : 'text-slate-400'}`}>
               {passwordLongEnough ? '✓' : '○'} Mínimo 12 caracteres
             </span>
-          </label>
+          </div>
 
           <button type="submit" disabled={isSubmitting || isLoading || !passwordLongEnough}
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60">

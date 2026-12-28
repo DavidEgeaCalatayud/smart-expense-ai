@@ -24,6 +24,8 @@ import { useForegroundSync } from '../../sync/useForegroundSync';
 import { MobileBankLogo, MobileBankPicker } from './bankCatalog';
 import { suggestedMobileAccountNameForInstitution } from './bankCatalogData';
 import { useFinancialAccounts } from './useFinancialAccounts';
+import { PersonalBanks } from './PersonalBanks';
+import { useAuth } from '../../auth/AuthProvider';
 import { useSnackbar } from '../../ui/Snackbar';
 import { CardSkeleton } from '../../ui/Skeleton';
 import { ActionPressable } from '../../ui/ActionPressable';
@@ -136,6 +138,7 @@ function purposeForType(
 }
 
 export function MoneyScreen() {
+  const { user } = useAuth();
   const {
     accounts,
     summary,
@@ -331,6 +334,8 @@ export function MoneyScreen() {
           <View style={styles.purposeCard}><Text style={styles.purposeLabel}>Oportunidades</Text><Text style={styles.purposeValue}>{formatEuro(summary.opportunities)}</Text></View>
         </View>
 
+        {user && <PersonalBanks key={user.id} />}
+
         {accountConflicts.length > 0 ? (
           <View style={styles.sectionCard}>
             <Text style={styles.sectionTitle}>Conflictos de Mi dinero</Text>
@@ -452,6 +457,7 @@ export function MoneyScreen() {
               <>
                 <Text style={styles.fieldLabel}>Saldo actual</Text>
                 <TextInput
+                  testID="money-current-balance"
                   accessibilityLabel="Saldo actual"
                   keyboardType="decimal-pad"
                   value={form.currentBalance}
@@ -563,7 +569,10 @@ export function MoneyScreen() {
               >
                 <Text style={styles.primaryButtonText}>Actualizar saldo</Text>
               </ActionPressable>
-              <ActionPressable haptic="warning" onPress={() => requestArchive(account)} style={styles.archiveButton}><Text style={styles.archiveText}>Archivar</Text></ActionPressable>
+              <ActionPressable accessibilityRole="button" accessibilityLabel={`Archivar ${account.name}`}
+                haptic="warning" onPress={() => requestArchive(account)} style={styles.archiveButton}>
+                <Text style={styles.archiveText}>Archivar</Text>
+              </ActionPressable>
             </View>
           </View>
         ))}

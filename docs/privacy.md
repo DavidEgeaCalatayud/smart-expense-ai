@@ -22,6 +22,12 @@ The application currently persists:
 
 The application does **not** intentionally persist the user's plaintext password or browser session token in the database.
 
+### Optional personal banking
+
+When enabled for a specific owner, [Enable Banking](enable-banking.md) handles bank authorization in the browser. The backend requests personal account balances. It stores bank name, country, application ID, expiry, internal ownership and encrypted session data containing the provider identifiers, masked account suffixes and latest EUR readings. Pending states are stored as digests, valid once for ten minutes. The active application’s masked account data and latest readings are included in the owner’s privacy export. Provider credentials and full IBANs are excluded.
+
+Disconnect requests provider session closure before removing a connection. Deleting the owner also removes pending attempts and connections by foreign key cascade. Remote closure on user deletion is best effort. The owner can check and withdraw remaining permissions directly at their bank.
+
 ## 3. Authentication and session data
 
 The browser session is represented by a signed JWT stored in an `HttpOnly`, `SameSite=Lax` cookie. The token is not stored in browser local storage.

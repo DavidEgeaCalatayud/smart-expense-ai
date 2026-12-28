@@ -7,10 +7,10 @@ appId: com.davidegea.smartexpenseai
     visible: "Tus movimientos"
     timeout: 30000
 - scrollUntilVisible:
-    element: "All changes synchronized"
+    element: "Sincronizado[.] Pulsa para actualizar[.]"
     direction: UP
     timeout: 30000
-- assertVisible: "All changes synchronized"
+- assertVisible: "Sincronizado[.] Pulsa para actualizar[.]"
 - scrollUntilVisible:
     element: "Native Bridge Coffee"
     direction: DOWN
@@ -18,7 +18,7 @@ appId: com.davidegea.smartexpenseai
 - assertVisible: "Native Bridge Coffee"
 - assertVisible: ".*34[.]56 €"
 - scrollUntilVisible:
-    element: "Synced"
+    element: "Sincronizado"
     direction: DOWN
     timeout: 10000
-- assertVisible: "Synced"
+- assertVisible: "Sincronizado"

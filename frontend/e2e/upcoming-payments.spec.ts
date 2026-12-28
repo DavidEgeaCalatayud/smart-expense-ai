@@ -26,7 +26,7 @@ test('recurring transaction history becomes an explainable upcoming-payments cal
   await expect(page.getByRole('heading', { name: 'Tu visión financiera' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Movimientos' }).click();
-  await expect(page.getByRole('heading', { name: 'Movimientos' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Movimientos', exact: true })).toBeVisible();
   const form = page.getByRole('form', { name: 'Formulario para añadir movimiento' });
   const categorySelect = form.getByRole('combobox', { name: 'Categoría', exact: true });
   await expect(categorySelect).toHaveValue('Food');
@@ -39,7 +39,7 @@ test('recurring transaction history becomes an explainable upcoming-payments cal
     await categorySelect.selectOption({ label: 'Subscriptions' });
     await form.getByRole('button', { name: 'Añadir movimiento' }).click();
 
-    await expect(page.getByRole('status')).toContainText('Movimiento guardado.');
+    await expect(page.getByRole('status').filter({ hasText: 'Movimiento guardado.' })).toBeVisible();
     await expect(form.getByLabel('Comercio')).toHaveValue('');
     await expect(form.getByRole('button', { name: 'Añadir movimiento' })).toBeEnabled();
   }

@@ -65,10 +65,11 @@ appId: com.davidegea.smartexpenseai
 - inputText: "Bankinter Principal"
 - hideKeyboard
 - scrollUntilVisible:
-    element: "Incluir en patrimonio"
+    element:
+      id: "money-include-net-worth-switch"
     direction: DOWN
-    timeout: 10000
-    visibilityPercentage: 50
+    timeout: 20000
+    centerElement: true
 # Use the explicit React Native testID rather than viewport coordinates or the generic checked
 # attribute: several unrelated Android nodes expose checked=false.
 - tapOn:
@@ -102,11 +103,14 @@ appId: com.davidegea.smartexpenseai
 - extendedWaitUntil:
     visible: "Editar cuenta"
     timeout: 10000
+- waitForAnimationToEnd
+- hideKeyboard
 - scrollUntilVisible:
-    element: "Incluir en patrimonio"
+    element:
+      id: "money-include-net-worth-switch"
     direction: DOWN
-    timeout: 10000
-    visibilityPercentage: 50
+    timeout: 20000
+    centerElement: true
 - tapOn:
     id: "money-include-net-worth-switch"
 - scrollUntilVisible:
@@ -148,12 +152,13 @@ appId: com.davidegea.smartexpenseai
 - inputText: "Bankinter Ahorro"
 - hideKeyboard
 - scrollUntilVisible:
-    element: "Saldo actual"
+    element:
+      id: "money-current-balance"
     direction: DOWN
-    timeout: 10000
+    timeout: 20000
+    centerElement: true
 - tapOn:
-    text: "Saldo actual"
-    index: 1
+    id: "money-current-balance"
 - inputText: "50.00"
 - hideKeyboard
 - scrollUntilVisible:
@@ -163,35 +168,39 @@ appId: com.davidegea.smartexpenseai
     visibilityPercentage: 50
     centerElement: true
 - scrollUntilVisible:
-    element: "Añadir cuenta"
+    element:
+      id: "money-account-submit"
     direction: DOWN
-    timeout: 10000
+    timeout: 20000
 - tapOn:
     id: "money-account-submit"
 - extendedWaitUntil:
-    visible: "Bankinter Ahorro"
+    notVisible:
+      id: "money-account-submit"
     timeout: 15000
 
-- scrollUntilVisible:
-    element: "PATRIMONIO"
-    direction: UP
-    timeout: 10000
+# Reopen the summary through the persistent tab, as in the two-account flow.
+- tapOn:
+    id: "tab-mi-dinero"
+- extendedWaitUntil:
+    visible: "PATRIMONIO TOTAL"
+    timeout: 15000
 - extendedWaitUntil:
     visible: "3 activas"
     timeout: 15000
 - assertVisible: "1.300,00 €"
 
 - scrollUntilVisible:
-    element: "Bankinter Ahorro"
+    element: "Archivar Bankinter Ahorro"
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
     centerElement: true
-- tapOn:
-    text: "Archivar"
-    index: 2
+- assertVisible: "Bankinter Ahorro"
+- tapOn: "Archivar Bankinter Ahorro"
 - extendedWaitUntil:
-    visible: "¿Archivar cuenta?"
+    visible: "¿Archivar cuenta[?]"
     timeout: 10000
+- assertVisible: "Bankinter Ahorro dejará de aparecer.*"
 - tapOn: "Archivar"
 - extendedWaitUntil:
     notVisible: "Bankinter Ahorro"
@@ -207,10 +216,11 @@ appId: com.davidegea.smartexpenseai
     timeout: 10000
 - assertVisible: "Bankinter Principal"
 
-- scrollUntilVisible:
-    element: "PATRIMONIO"
-    direction: UP
-    timeout: 10000
+- tapOn:
+    id: "tab-mi-dinero"
+- extendedWaitUntil:
+    visible: "PATRIMONIO TOTAL"
+    timeout: 15000
 - extendedWaitUntil:
     visible: "2 activas"
     timeout: 15000
@@ -233,7 +243,7 @@ appId: com.davidegea.smartexpenseai
     element: "Evolución del patrimonio"
     direction: DOWN
     timeout: 10000
-- assertVisible: "Últimos 12 meses · snapshots manuales"
+- assertVisible: "Últimos 12 meses · historial de saldos"
 
 # Return to Activity only after the complete money lifecycle has passed; the cross-client bridge
 # starts after this flow and therefore cannot hide a partial Mi dinero run.

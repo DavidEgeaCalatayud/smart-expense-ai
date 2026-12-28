@@ -12,7 +12,7 @@ ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
 
 RUN npm run build
 
-FROM nginx:1.30.4-alpine3.24-slim
+FROM nginx:1.30.7-alpine3.24-slim
 
 RUN apk upgrade --no-cache \
     && rm -f /etc/nginx/conf.d/default.conf

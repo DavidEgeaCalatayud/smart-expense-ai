@@ -1,7 +1,7 @@
 import { Stack } from 'expo-router';
 import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
-import { Suspense } from 'react';
+import { Fragment, Suspense } from 'react';
 import { LogBox, Platform, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -16,6 +16,10 @@ import { OnlineSyncProvider } from '../src/sync/OnlineSyncProvider';
 import { ActivityIndicator, View } from '../src/ui/primitives';
 import { PaymentDetectionObserver } from '../src/features/paymentDetection/PaymentDetectionObserver';
 import { SnackbarProvider } from '../src/ui/Snackbar';
+import { personalSetupEnabled } from '../src/api/personalServer';
+import { PersonalServerGate } from '../src/features/auth/PersonalServerGate';
+
+const ServerGate = personalSetupEnabled ? PersonalServerGate : Fragment;
 
 // Debug-only LogBox banners can cover persistent navigation targets on the
 // headless Android emulator. Keep warnings in the runner logs, but suppress the
@@ -96,6 +100,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <AppPreferencesProvider>
       <SnackbarProvider>
+      <ServerGate>
       <Suspense fallback={<AppFallback />}>
         <SQLiteProvider
           databaseName={DATABASE_NAME}
@@ -107,6 +112,7 @@ export default function RootLayout() {
           </AuthProvider>
         </SQLiteProvider>
       </Suspense>
+      </ServerGate>
       </SnackbarProvider>
       </AppPreferencesProvider>
     </SafeAreaProvider>

@@ -1,3 +1,4 @@
+from app.models.banking import BankAuthorization, BankConnection
 from app.models.budget import Budget
 from app.models.category import Category
 from app.models.category_suggestion import CategorySuggestion
@@ -14,6 +15,8 @@ from app.models.password_reset import AuthRateLimit, PasswordResetToken
 __all__ = [
     "AuthRateLimit",
     "PasswordResetToken",
+    "BankAuthorization",
+    "BankConnection",
     "Budget",
     "Category",
     "CategorySuggestion",

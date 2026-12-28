@@ -59,6 +59,10 @@ The product does **not** simulate financial facts. Transactions, budgets, dashbo
 
 CSV ingestion deliberately accepts EUR only until a real FX/multi-currency accounting model exists. See [`docs/csv-import.md`](docs/csv-import.md).
 
+### Personal bank balances
+
+The optional [Enable Banking integration](docs/enable-banking.md) adds on-demand EUR balances to **Mi dinero** on Android and web. It is disabled by default, restricted to one configured owner and independent of manual net worth. Use a private deployment for personal accounts.
+
 ### Accounts, privacy and security
 
 - Registration, login and logout.
@@ -331,7 +335,7 @@ Ownership and change rules are documented in [`docs/analysis-contracts.md`](docs
 - User-facing calibrated category confidence.
 - Automatic/background intelligence scans.
 - Persistent assistant threads, assistant memory, RAG/vector search, autonomous financial actions or multi-model routing.
-- Direct bank API integrations.
+- Automatic bank transaction import and balance reconciliation with manual accounts.
 - Multi-currency/FX accounting and foreign-currency CSV import.
 - Probabilistic fraud detection.
 - Production anomaly ML replacement: `isolation-forest-v1` remains an offline challenger and `rules-v2` stays the product engine until representative real labelled evidence justifies any promotion.

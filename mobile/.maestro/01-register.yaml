@@ -4,16 +4,18 @@ appId: com.davidegea.smartexpenseai
 - extendedWaitUntil:
     visible: "Bienvenido de nuevo"
     timeout: 60000
+- hideKeyboard
 - tapOn: "Crear una"
 - assertVisible: "Crear cuenta"
-- tapOn: "Display name"
+- tapOn: "Nombre"
 - inputText: "Mobile E2E"
-- tapOn: "Email"
+- tapOn: "Correo electrónico"
 - inputText: ${E2E_EMAIL_A}
-- tapOn: "Password"
+- tapOn: "Contraseña"
 - inputText: ${E2E_PASSWORD}
 - hideKeyboard
-- tapOn: "Submit create account"
+- tapOn:
+    id: "auth-submit"
 - extendedWaitUntil:
     visible: "Mi dinero"
     timeout: 20000

@@ -3,7 +3,7 @@ appId: com.davidegea.smartexpenseai
 - launchApp
 - openLink: "smartexpenseai://transactions"
 - assertVisible: "Tus movimientos"
-- tapOn: "\\+ Add"
+- tapOn: "\\+ Añadir"
 - tapOn: "Merchant"
 - inputText: "Offline Coffee"
 - hideKeyboard
@@ -11,15 +11,15 @@ appId: com.davidegea.smartexpenseai
 - inputText: "12.34"
 - hideKeyboard
 - scrollUntilVisible:
-    element: "Save transaction"
+    element: "Guardar movimiento"
     direction: DOWN
     timeout: 10000
-- tapOn: "Save transaction"
+- tapOn: "Guardar movimiento"
 - extendedWaitUntil:
     visible: "Offline Coffee"
     timeout: 10000
 - scrollUntilVisible:
-    element: "Pending sync"
+    element: "Pendiente"
     direction: DOWN
     timeout: 10000
-- assertVisible: "Pending sync"
+- assertVisible: "Pendiente"

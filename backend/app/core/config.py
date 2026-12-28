@@ -2,6 +2,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
+from uuid import UUID
+
+from cryptography.fernet import Fernet
 
 from pydantic import EmailStr, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -37,6 +40,12 @@ class Settings(BaseSettings):
     email_from_name: str = "Smart Expense AI"
     # Only trust X-Real-IP from these peers; Nginx must overwrite that header.
     auth_trusted_proxy_ips: str = "127.0.0.1,::1"
+    enable_banking_mode: Literal["disabled", "sandbox", "production"] = "disabled"
+    enable_banking_owner_id: UUID | None = None
+    enable_banking_application_id: UUID | None = None
+    enable_banking_private_key_path: Path | None = None
+    enable_banking_encryption_key: SecretStr | None = None
+    enable_banking_redirect_url: str | None = None
     openai_api_key: str | None = None
     financial_assistant_model: str = "gpt-5.6-terra"
     financial_assistant_reasoning_effort: Literal["none", "low", "medium", "high", "xhigh", "max"] = "low"
@@ -109,6 +118,33 @@ class Settings(BaseSettings):
                 raise ValueError("EMAIL_FROM_ADDRESS and PASSWORD_RESET_PUBLIC_URL are required")
         if any(char in self.email_from_name for char in "\r\n<>"):
             raise ValueError("EMAIL_FROM_NAME contains invalid characters")
+        return self
+
+    @model_validator(mode="after")
+    def validate_banking(self) -> "Settings":
+        if self.enable_banking_mode == "disabled":
+            return self
+        if not (self.enable_banking_owner_id and self.enable_banking_application_id
+                and self.enable_banking_private_key_path and self.enable_banking_encryption_key
+                and self.enable_banking_redirect_url):
+            raise ValueError("Configure all ENABLE_BANKING settings before enabling banking")
+        if self.app_debug or (self.enable_banking_mode == "production" and self.app_env != "production"):
+            raise ValueError("Disable debug and use a production server for real banking")
+        try:
+            Fernet(self.enable_banking_encryption_key.get_secret_value())
+        except (ValueError, TypeError):
+            raise ValueError("ENABLE_BANKING_ENCRYPTION_KEY must be an independent Fernet key") from None
+        if self.enable_banking_encryption_key.get_secret_value() == self.jwt_secret:
+            raise ValueError("Use a separate key for banking")
+        for url, path in [(self.enable_banking_redirect_url, "/api/v2/banking/callback"),
+                          (self.frontend_origin, "")]:
+            parsed = urlsplit(url)
+            local = (self.enable_banking_mode == "sandbox" and self.app_env in {"development", "docker", "test"}
+                     and parsed.scheme == "http" and parsed.hostname in {"127.0.0.1", "localhost"})
+            if (not parsed.hostname or parsed.username is not None or parsed.password is not None
+                    or parsed.query or parsed.fragment or parsed.path != path
+                    or (parsed.scheme != "https" and not local)):
+                raise ValueError("Check banking callback and frontend URLs. HTTPS is required outside local sandbox")
         return self
 
     @property

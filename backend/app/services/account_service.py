@@ -13,6 +13,7 @@ from app.models.import_batch import ImportBatch
 from app.models.intelligence import IntelligenceFinding, IntelligenceScan
 from app.models.transaction import Transaction
 from app.models.user import User
+from app.services import banking_service
 from app.services.password_reset_service import invalidate_account_sessions
 from app.privacy_schemas import (
     PrivacyExportBudget,
@@ -236,6 +237,7 @@ def build_privacy_export(db: Session, user: User) -> PrivacyExportResponseWithIm
             )
             for suggestion in category_suggestions
         ],
+        bankConnections=(banking_service.connections(db, user.id) if banking_service.enabled_for(user.id) else []),
         financialAccounts=[
             PrivacyExportFinancialAccount(
                 id=str(account.id),
@@ -272,5 +274,6 @@ def delete_account(db: Session, user: User, password: str) -> None:
     if not verify_password(password, user.password_hash):
         raise InvalidCurrentPasswordError("Current password is incorrect")
 
+    banking_service.revoke_before_user_deletion(db, user.id)
     db.delete(user)
     db.commit()

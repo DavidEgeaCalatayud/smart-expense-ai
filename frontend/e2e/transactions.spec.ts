@@ -18,18 +18,19 @@ test('authenticated users only see and mutate their own persisted transactions',
   await expect(page.getByRole('heading', { name: 'Tu visión financiera' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Movimientos' }).click();
-  await expect(page.getByRole('heading', { name: 'Movimientos' })).toBeVisible();
-  await expect(page.getByLabel('Categoría').first()).toHaveValue('Food');
+  await expect(page.getByRole('heading', { level: 1, name: 'Movimientos', exact: true })).toBeVisible();
+  const createForm = page.getByRole('form', { name: 'Formulario para añadir movimiento' });
+  await expect(createForm.getByLabel('Categoría')).toHaveValue('Food');
 
-  await page.getByLabel('Comercio').fill(merchant);
-  await page.getByLabel('Importe').fill('42.50');
-  await page.getByLabel('Descripción').fill('Authenticated critical E2E transaction');
-  await page.getByLabel('Fecha').fill(transactionDate);
-  await page.getByRole('button', { name: 'Añadir movimiento' }).click();
+  await createForm.getByLabel('Comercio').fill(merchant);
+  await createForm.getByLabel('Importe').fill('42.50');
+  await createForm.getByLabel('Descripción').fill('Authenticated critical E2E transaction');
+  await createForm.getByLabel('Fecha').fill(transactionDate);
+  await createForm.getByRole('button', { name: 'Añadir movimiento' }).click();
 
   let row = page.getByRole('row').filter({ hasText: merchant });
   await expect(row).toContainText('€42.50');
-  await expect(page.getByRole('status')).toContainText('Movimiento guardado.');
+  await expect(page.getByRole('status').filter({ hasText: 'Movimiento guardado.' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Resumen' }).click();
   await expect(page.getByRole('heading', { name: 'Tu visión financiera' })).toBeVisible();
@@ -48,7 +49,7 @@ test('authenticated users only see and mutate their own persisted transactions',
   await page.getByRole('button', { name: 'Crear cuenta' }).click();
   await expect(page.getByRole('heading', { name: 'Tu visión financiera' })).toBeVisible();
   await page.getByRole('link', { name: 'Movimientos' }).click();
-  await expect(page.getByRole('heading', { name: 'Movimientos' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Movimientos', exact: true })).toBeVisible();
   await expect(page.getByTestId('transactions-empty-state')).toBeVisible();
   await expect(page.getByText(merchant)).toHaveCount(0);
 
@@ -58,13 +59,18 @@ test('authenticated users only see and mutate their own persisted transactions',
   await page.getByRole('button', { name: 'Entrar' }).click();
   await expect(page.getByRole('heading', { name: 'Tu visión financiera' })).toBeVisible();
   await page.getByRole('link', { name: 'Movimientos' }).click();
-  await expect(page.getByRole('heading', { name: 'Movimientos' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Movimientos', exact: true })).toBeVisible();
 
   row = page.getByRole('row').filter({ hasText: merchant });
   await expect(row).toContainText('€42.50');
   await row.getByRole('button', { name: `Editar ${merchant}` }).click();
-  await page.getByLabel('Importe').fill('150.25');
-  await page.getByRole('button', { name: 'Guardar cambios' }).click();
+  const editForm = page.getByRole('form', { name: 'Formulario para editar movimiento' });
+  const amount = editForm.getByLabel('Importe');
+  await amount.click();
+  await amount.fill('150,25');
+  await amount.blur();
+  await expect(amount).toHaveValue('150,25 €');
+  await editForm.getByRole('button', { name: 'Guardar cambios' }).click();
 
   row = page.getByRole('row').filter({ hasText: merchant });
   await expect(row).toContainText('€150.25');

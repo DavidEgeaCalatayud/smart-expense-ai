@@ -2,10 +2,10 @@ appId: com.davidegea.smartexpenseai
 ---
 # No refresh tap: the network listener must trigger synchronization and reload this workspace.
 - extendedWaitUntil:
-    visible: "Online"
+    visible: "Sincronizando|Sincronizado[.] Pulsa para actualizar[.]"
     timeout: 90000
 - extendedWaitUntil:
-    visible: "All changes synchronized"
+    visible: "Sincronizado[.] Pulsa para actualizar[.]"
     timeout: 30000
 - extendedWaitUntil:
     visible: "Updated:.*"

@@ -11,7 +11,7 @@ appId: com.davidegea.smartexpenseai
 - inputText: "Native Salary"
 - hideKeyboard
 - tapOn:
-    id: "choice-category"
+    id: "choice-categoría"
 - scrollUntilVisible:
     element: "New category.*"
     direction: DOWN
@@ -22,15 +22,15 @@ appId: com.davidegea.smartexpenseai
 - inputText: "Native Income"
 - hideKeyboard
 - scrollUntilVisible:
-    element: "Payment method"
+    element: "Método de pago"
     direction: DOWN
     timeout: 10000
 - tapOn:
-    id: "date-transaction-date"
+    id: "date-fecha"
 - tapOn: "OK"
 - tapOn:
-    id: "choice-payment-method"
-- tapOn: "Bank transfer"
+    id: "choice-método-de-pago"
+- tapOn: "Transferencia"
 - tapOn: "Description"
 - inputText: "Monthly native payroll"
 - hideKeyboard
@@ -40,10 +40,10 @@ appId: com.davidegea.smartexpenseai
     timeout: 10000
 - tapOn: "Recurring transaction"
 - scrollUntilVisible:
-    element: "Save transaction"
+    element: "Guardar movimiento"
     direction: DOWN
     timeout: 10000
-- tapOn: "Save transaction"
+- tapOn: "Guardar movimiento"
 - extendedWaitUntil:
     visible: "Native Salary"
     timeout: 20000
@@ -55,7 +55,7 @@ appId: com.davidegea.smartexpenseai
     visible: "Search transactions"
     timeout: 20000
 - extendedWaitUntil:
-    visible: "All changes synchronized"
+    visible: "Sincronizado[.] Pulsa para actualizar[.]"
     timeout: 30000
 # Search by the merchant that was just observed after save. The later filtered
 # card assertion still verifies that the description survived persistence.
@@ -127,11 +127,11 @@ appId: com.davidegea.smartexpenseai
 - takeScreenshot: mobile-home
 - tapOn:
     id: "tab-insights"
-- assertVisible: "A clearer view of where your money is going."
+- assertVisible: "Una visión más clara de dónde va tu dinero[.]"
 - takeScreenshot: mobile-insights
 - tapOn:
     id: "tab-more"
 - scrollUntilVisible:
-    element: "Account & security"
+    element: ".*Cuenta y seguridad.*"
     direction: DOWN
     timeout: 10000

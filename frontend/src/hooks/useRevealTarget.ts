@@ -5,6 +5,7 @@ export function useRevealTarget() {
   const [highlighted, setHighlighted] = useState(false);
 
   const reveal = useCallback(() => {
+    const focusOrigin = document.activeElement;
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         const element = ref.current;
@@ -15,7 +16,12 @@ export function useRevealTarget() {
         const firstField = element.querySelector<HTMLElement>(
           'input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button[data-autofocus="true"]',
         );
-        window.setTimeout(() => firstField?.focus({ preventScroll: true }), 260);
+        window.setTimeout(() => {
+          // A user may already be typing in another field while the form scrolls into view.
+          if (ref.current === element && document.activeElement === focusOrigin) {
+            firstField?.focus({ preventScroll: true });
+          }
+        }, 260);
       });
     });
   }, []);

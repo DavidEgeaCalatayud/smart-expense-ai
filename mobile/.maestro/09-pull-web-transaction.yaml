@@ -13,7 +13,7 @@ appId: com.davidegea.smartexpenseai
 - assertVisible: "Web Bridge Coffee"
 - assertVisible: ".*23[.]45 €"
 - scrollUntilVisible:
-    element: "Synced"
+    element: "Sincronizado"
     direction: DOWN
     timeout: 10000
-- assertVisible: "Synced"
+- assertVisible: "Sincronizado"

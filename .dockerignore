@@ -14,3 +14,9 @@ mobile
 data
 backend/datasets
 backend/evaluation
+
+# Private signing material
+*.pem
+*.key
+**/*.pem
+**/*.key

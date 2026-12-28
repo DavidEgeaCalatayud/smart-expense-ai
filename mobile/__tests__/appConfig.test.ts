@@ -7,7 +7,7 @@ describe('Android distribution configuration', () => {
   beforeEach(() => {
     // Expo's Babel transform can inline `delete process.env.EXPO_PUBLIC_*`.
     // Replace the test environment explicitly, including under the E2E runner.
-    process.env = { ...originalEnv, EXPO_PUBLIC_E2E_MODE: '', ANDROID_STANDALONE_PREVIEW: '' };
+    process.env = { ...originalEnv, EXPO_PUBLIC_E2E_MODE: '', ANDROID_STANDALONE_PREVIEW: '', EXPO_PUBLIC_PERSONAL_SETUP: '' };
   });
 
   afterEach(() => {
@@ -36,6 +36,18 @@ describe('Android distribution configuration', () => {
       process.env.EXPO_PUBLIC_API_BASE_URL = url;
       expect(() => configure({ config: app.expo })).toThrow('Android distribution requires');
     }
+  });
+
+  it('keeps the personal app separate from fixed-origin builds', () => {
+    process.env.APP_ENV = 'preview';
+    process.env.EXPO_PUBLIC_PERSONAL_SETUP = '1';
+    process.env.EXPO_PUBLIC_API_BASE_URL = 'https://smart-expense-free.onrender.com';
+    const config = configure({ config: app.expo });
+    expect(config.android.package).toBe('com.davidegea.smartexpenseai.personal');
+    expect(config.scheme).toBe('smartexpenseai-personal');
+    expect(config.android.allowBackup).toBe(false);
+    process.env.APP_ENV = 'production';
+    expect(() => configure({ config: app.expo })).toThrow('dedicated preview');
   });
 
   it('rejects distribution with E2E diagnostic mode', () => {

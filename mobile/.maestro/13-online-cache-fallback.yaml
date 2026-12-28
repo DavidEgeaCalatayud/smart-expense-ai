@@ -2,7 +2,7 @@ appId: com.davidegea.smartexpenseai
 ---
 # The host disables the emulator's Wi-Fi and mobile data without stopping Metro's adb tunnel.
 - extendedWaitUntil:
-    visible: "Offline mode"
+    visible: "Modo sin conexión"
     timeout: 30000
 - assertVisible: "Balance ·.*"
 - extendedWaitUntil:

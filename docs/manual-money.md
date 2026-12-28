@@ -1,6 +1,6 @@
 # Mi dinero: cuentas manuales y patrimonio
 
-`Mi dinero` reúne saldos que el usuario mantiene manualmente en bancos, brokers, wallets, efectivo u otros lugares. La primera versión no solicita credenciales bancarias ni conecta con Open Banking.
+`Mi dinero` reúne saldos que el usuario mantiene manualmente en bancos, brokers, wallets, efectivo u otros lugares. El panel opcional [Mis bancos](enable-banking.md) muestra los saldos consultados en Enable Banking por separado y conserva intacto el cálculo manual del patrimonio.
 
 ## Alcance
 
@@ -121,7 +121,7 @@ Este orden evita que un cliente móvil nuevo reciba payloads históricos que una
 
 ## Fuera del alcance de esta V1
 
-- Open Banking o conexión automática con entidades;
+- actualización automática del patrimonio a partir de saldos bancarios;
 - multimoneda;
 - conciliación bancaria;
 - vincular obligatoriamente cada transacción con una cuenta;

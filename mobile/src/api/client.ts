@@ -144,8 +144,11 @@ export class MobileApiClient {
   }
 }
 
-let sharedClient: MobileApiClient | null = null;
+let sharedClient: { origin: string; api: MobileApiClient } | null = null;
 export function getSharedMobileApiClient(): MobileApiClient {
-  sharedClient ??= new MobileApiClient(getMobileApiBaseUrl());
-  return sharedClient;
+  const origin = getMobileApiBaseUrl();
+  if (sharedClient?.origin !== origin) {
+    sharedClient = { origin, api: new MobileApiClient(origin) };
+  }
+  return sharedClient.api;
 }

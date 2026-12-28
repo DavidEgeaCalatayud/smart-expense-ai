@@ -11,7 +11,7 @@ appId: com.davidegea.smartexpenseai
     direction: DOWN
     timeout: 15000
 - assertVisible: "Offline Coffee"
-- tapOn: "Edit"
+- tapOn: "Editar"
 - scrollUntilVisible:
     element: "Edit transaction"
     direction: UP
@@ -22,43 +22,43 @@ appId: com.davidegea.smartexpenseai
 - inputText: "Local Coffee"
 - hideKeyboard
 - scrollUntilVisible:
-    element: "Save changes"
+    element: "Guardar cambios"
     direction: DOWN
     timeout: 10000
-- tapOn: "Save changes"
+- tapOn: "Guardar cambios"
 - extendedWaitUntil:
     visible: "Local Coffee"
     timeout: 15000
 - scrollUntilVisible:
-    element: "Pending sync"
+    element: "Pendiente"
     direction: DOWN
     timeout: 15000
-- assertVisible: "Pending sync"
+- assertVisible: "Pendiente"
 - setAirplaneMode: disabled
 - extendedWaitUntil:
-    visible: "Online"
+    visible: "Sincronizando|Sincronizado[.] Pulsa para actualizar[.]"
     timeout: 30000
 - scrollUntilVisible:
-    element: "Conflicts need a decision"
+    element: "Conflictos pendientes"
     direction: UP
     timeout: 30000
-- assertVisible: "This transaction changed on another device."
-- assertVisible: "Use server"
-- assertVisible: "Retry mine"
-- tapOn: "Use server"
+- assertVisible: "Este elemento cambió en otro dispositivo[.]"
+- assertVisible: "Usar servidor"
+- assertVisible: "Reintentar mis cambios"
+- tapOn: "Usar servidor"
 - scrollUntilVisible:
     element: "Server Coffee"
     direction: DOWN
     timeout: 30000
 - scrollUntilVisible:
-    element: "Synced"
+    element: "Sincronizado"
     direction: DOWN
     timeout: 10000
 - scrollUntilVisible:
-    element: "Online"
+    element: "Sincronizando|Sincronizado[.] Pulsa para actualizar[.]"
     direction: UP
     timeout: 10000
 - extendedWaitUntil:
-    visible: "All changes synchronized"
+    visible: "Sincronizado[.] Pulsa para actualizar[.]"
     timeout: 15000
-- assertNotVisible: "Conflicts need a decision"
+- assertNotVisible: "Conflictos pendientes"
