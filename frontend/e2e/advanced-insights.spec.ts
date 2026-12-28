@@ -14,8 +14,8 @@ test('free account sees the real Premium advanced-insights entitlement boundary'
   await expect(page.getByRole('heading', { name: 'Tu visión financiera' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Análisis' }).click();
-  await expect(page.getByRole('heading', { name: 'Análisis avanzados' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Análisis avanzados Premium' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Análisis avanzados', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Análisis avanzados Premium', exact: true })).toBeVisible();
   await expect(page.getByText(/no están incluidos actualmente en tu cuenta/i)).toBeVisible();
-    await expect(page.getByLabel('Tarjetas de análisis avanzados')).toHaveCount(0);
+  await expect(page.getByLabel('Tarjetas de análisis avanzados')).toHaveCount(0);
 });

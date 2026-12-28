@@ -14,8 +14,8 @@ test('free account sees the real Premium reports entitlement boundary', async ({
   await expect(page.getByRole('heading', { name: 'Tu visión financiera' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Informes' }).click();
-  await expect(page.getByRole('heading', { name: 'Informes' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Exportación de informes Premium' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Informes', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Exportación de informes Premium', exact: true })).toBeVisible();
   await expect(page.getByText(/no está incluida actualmente en tu cuenta/i)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Descargar CSV' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Descargar CSV' })).toHaveCount(0);
 });
