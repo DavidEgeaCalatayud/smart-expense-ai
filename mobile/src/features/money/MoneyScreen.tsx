@@ -457,6 +457,7 @@ export function MoneyScreen() {
               <>
                 <Text style={styles.fieldLabel}>Saldo actual</Text>
                 <TextInput
+                  testID="money-current-balance"
                   accessibilityLabel="Saldo actual"
                   keyboardType="decimal-pad"
                   value={form.currentBalance}
@@ -568,7 +569,10 @@ export function MoneyScreen() {
               >
                 <Text style={styles.primaryButtonText}>Actualizar saldo</Text>
               </ActionPressable>
-              <ActionPressable haptic="warning" onPress={() => requestArchive(account)} style={styles.archiveButton}><Text style={styles.archiveText}>Archivar</Text></ActionPressable>
+              <ActionPressable accessibilityRole="button" accessibilityLabel={`Archivar ${account.name}`}
+                haptic="warning" onPress={() => requestArchive(account)} style={styles.archiveButton}>
+                <Text style={styles.archiveText}>Archivar</Text>
+              </ActionPressable>
             </View>
           </View>
         ))}
